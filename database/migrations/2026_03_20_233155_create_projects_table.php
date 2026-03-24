@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('link')->nullable();
             $table->string('thumbnail')->nullable();
             $table->foreignId('user_id')->constrained()->ondelete('cascade');
+            $table->forignId('category_id')->constrained();
             $table->timestamps();
         });
     }
