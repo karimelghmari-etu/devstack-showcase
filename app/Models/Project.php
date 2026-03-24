@@ -17,7 +17,8 @@ class Project extends Model
         'description', 
         'link', 
         'thumbnail', 
-        'user_id'
+        'user_id',
+        'category_id',
     ];
 
 }

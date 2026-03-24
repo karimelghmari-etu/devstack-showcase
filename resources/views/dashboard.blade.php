@@ -30,13 +30,19 @@
                             <div class="h-2 bg-indigo-600"></div>
                             
                             <div class="p-6 flex-grow">
-                                <h4 class="text-xl font-bold text-gray-800 mb-3 capitalize">
-                                    {{ $project->title }}
-                                </h4>
-                                
-                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                    {{ Str::limit($project->description, 120) }}
-                                </p>
+                                    @if($project->category)
+                                        <span class="inline-block px-2 py-1 mb-3 text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 rounded-full">
+                                            {{ $project->category->name }}
+                                        </span>
+                                    @endif
+
+                                    <h4 class="text-xl font-bold text-gray-800 mb-3 capitalize">
+                                        {{ $project->title }}
+                                    </h4>
+                                    
+                                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                        {{ Str::limit($project->description, 120) }}
+                                    </p>
 
                                 @if($project->link)
                                     <a href="{{ $project->link }}" target="_blank" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 group">

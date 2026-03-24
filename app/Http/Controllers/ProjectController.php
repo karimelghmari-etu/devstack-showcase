@@ -20,7 +20,8 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        return view('projects.create');
+        $categories=\App\Models\Category::all();
+        return view('projects.create', compact('categories'));
     }
 
     /**
@@ -32,11 +33,13 @@ class ProjectController extends Controller
             'title'=>'required|string|max:255',
             'description'=>'required',
             'link'=>'nullable|url',
+            'category_id'=>'required|exists:categories,id'
         ]);
         $request->user()->projects()->create([
             'title'=>$request->title,
             'description'=>$request->description,
             'link'=>$request->link,
+            'category_id' => $request->category_id,
         ]);
         return redirect()->route('dashboard')->with('status','Projet ajoute avec succes!');
     }
@@ -54,7 +57,8 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        return view('projects.edit',compact('project'));
+        $categories=\App\Models\Category::all();
+        return view('projects.edit',compact('project','categories'));
     }
 
     /**
@@ -66,11 +70,13 @@ class ProjectController extends Controller
             'title'=>'required',
             'description'=>'required',
             'link'=>'nullable|url',
+            'category_id'=>'required|exists:categories,id'
         ]);
         $project->update([
             'title'=>$request->title,
             'description'=>$request->description,
             'link'=>$request->link,
+            'category_id' => $request->category_id,
         ]);
         return redirect()->route('dashboard')->with('status','Projet mis a jour!');
     }
